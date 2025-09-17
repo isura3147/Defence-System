@@ -20,4 +20,10 @@ public class MainControllerObservable {
             superDefence.updateArea(areaClear);
         }
     }
+
+    public void sendMessage(String header, String message) {
+        for (SuperDefence superDefence : superDefences) {
+            superDefence.recieveMessage(header, message);
+        }
+    }
 }

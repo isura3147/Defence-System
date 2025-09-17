@@ -27,7 +27,7 @@ public class MainController extends javax.swing.JFrame {
         txtAmmoAmount = new javax.swing.JTextField();
         slderPosition = new javax.swing.JSlider();
         jLabel4 = new javax.swing.JLabel();
-        jLabel5 = new javax.swing.JLabel();
+        lblHeader = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         txtAreaSendMessage = new javax.swing.JTextArea();
         chckbxSendPrivate = new javax.swing.JCheckBox();
@@ -96,8 +96,8 @@ public class MainController extends javax.swing.JFrame {
         jLabel4.setFont(new java.awt.Font("WinCC_flexible_smart", 1, 14)); // NOI18N
         jLabel4.setText("Position");
 
-        jLabel5.setFont(new java.awt.Font("WinCC_flexible_smart", 1, 18)); // NOI18N
-        jLabel5.setText("Main Controller");
+        lblHeader.setFont(new java.awt.Font("WinCC_flexible_smart", 1, 18)); // NOI18N
+        lblHeader.setText("Main Controller");
 
         txtAreaSendMessage.setColumns(20);
         txtAreaSendMessage.setFont(new java.awt.Font("Tahoma", 0, 18)); // NOI18N
@@ -110,22 +110,27 @@ public class MainController extends javax.swing.JFrame {
         btnSendMessage.setFont(new java.awt.Font("WinCC_flexible_smart", 1, 14)); // NOI18N
         btnSendMessage.setText("SEND");
         btnSendMessage.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnSendMessage.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSendMessageActionPerformed(evt);
+            }
+        });
 
         txtAreaHelicopter.setEditable(false);
         txtAreaHelicopter.setColumns(20);
-        txtAreaHelicopter.setFont(new java.awt.Font("Tahoma", 0, 18)); // NOI18N
+        txtAreaHelicopter.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
         txtAreaHelicopter.setRows(5);
         jScrollPane2.setViewportView(txtAreaHelicopter);
 
         txtAreaSubmarine.setEditable(false);
         txtAreaSubmarine.setColumns(20);
-        txtAreaSubmarine.setFont(new java.awt.Font("Tahoma", 0, 18)); // NOI18N
+        txtAreaSubmarine.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
         txtAreaSubmarine.setRows(5);
         jScrollPane3.setViewportView(txtAreaSubmarine);
 
         txtAreaTank.setEditable(false);
         txtAreaTank.setColumns(20);
-        txtAreaTank.setFont(new java.awt.Font("Tahoma", 0, 18)); // NOI18N
+        txtAreaTank.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
         txtAreaTank.setRows(5);
         jScrollPane4.setViewportView(txtAreaTank);
 
@@ -146,7 +151,7 @@ public class MainController extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
                         .addGap(366, 366, 366)
-                        .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 177, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(lblHeader, javax.swing.GroupLayout.PREFERRED_SIZE, 177, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createSequentialGroup()
                         .addGap(27, 27, 27)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -203,7 +208,7 @@ public class MainController extends javax.swing.JFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGap(21, 21, 21)
-                .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(lblHeader, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(39, 39, 39)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(cmbbxSelectDefence, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -258,13 +263,30 @@ public class MainController extends javax.swing.JFrame {
     }//GEN-LAST:event_cmbbxSelectDefenceActionPerformed
 
     private void btnCollectInformationActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCollectInformationActionPerformed
-        // TODO add your handling code here:
+
     }//GEN-LAST:event_btnCollectInformationActionPerformed
 
     private void chckbxAreaClearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chckbxAreaClearActionPerformed
         mainControllerObservable.updateArea(chckbxAreaClear.isSelected());
     }//GEN-LAST:event_chckbxAreaClearActionPerformed
 
+    private void btnSendMessageActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSendMessageActionPerformed
+        mainControllerObservable.sendMessage(lblHeader.getText(), txtAreaSendMessage.getText());
+        txtAreaHelicopter.append(lblHeader.getText() + " : " + txtAreaSendMessage.getText() + "\n");
+        txtAreaSubmarine.append(lblHeader.getText() + " : " + txtAreaSendMessage.getText() + "\n");
+        txtAreaTank.append(lblHeader.getText() + " : " + txtAreaSendMessage.getText() + "\n");
+    }//GEN-LAST:event_btnSendMessageActionPerformed
+
+    public void recieveMessage(String header, String message) {
+        if (header.equals("HELICOPTER")) {
+            txtAreaHelicopter.append(header + " : " + message + "\n");
+        } else if (header.equals("TANK")) {
+            txtAreaTank.append(header + " : " + message + "\n");
+        } else {
+            txtAreaSubmarine.append(header + " : " + message + "\n");
+        }
+
+    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCollectInformation;
@@ -276,7 +298,6 @@ public class MainController extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
@@ -284,6 +305,7 @@ public class MainController extends javax.swing.JFrame {
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JScrollPane jScrollPane3;
     private javax.swing.JScrollPane jScrollPane4;
+    private javax.swing.JLabel lblHeader;
     private javax.swing.JSlider slderPosition;
     private javax.swing.JTextField txtAmmoAmount;
     private javax.swing.JTextArea txtAreaHelicopter;

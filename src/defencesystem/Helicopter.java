@@ -1,9 +1,16 @@
 package defencesystem;
 
+import defencesystem.SuperDefence;
+
 public class Helicopter extends javax.swing.JFrame implements SuperDefence {
 
-    public Helicopter() {
+    MainController mainController;
+    Communications communication;
+
+    public Helicopter(MainController mainController) {
         initComponents();
+        this.mainController = mainController;
+        this.communication = new Communications(mainController);
         setVisible(true);
     }
 
@@ -11,7 +18,7 @@ public class Helicopter extends javax.swing.JFrame implements SuperDefence {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jLabel5 = new javax.swing.JLabel();
+        lblHeader = new javax.swing.JLabel();
         lblAreaCleared = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
@@ -30,8 +37,8 @@ public class Helicopter extends javax.swing.JFrame implements SuperDefence {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
-        jLabel5.setFont(new java.awt.Font("WinCC_flexible_smart", 1, 18)); // NOI18N
-        jLabel5.setText("Helicopter");
+        lblHeader.setFont(new java.awt.Font("WinCC_flexible_smart", 1, 18)); // NOI18N
+        lblHeader.setText("Helicopter");
 
         lblAreaCleared.setFont(new java.awt.Font("WinCC_flexible_smart", 1, 14)); // NOI18N
         lblAreaCleared.setText("Area Not Cleared");
@@ -68,13 +75,22 @@ public class Helicopter extends javax.swing.JFrame implements SuperDefence {
         btnMissile.setText("MISSLE");
         btnMissile.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
 
+        txtAreaMessage.setEditable(false);
         txtAreaMessage.setColumns(20);
+        txtAreaMessage.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
         txtAreaMessage.setRows(5);
         jScrollPane1.setViewportView(txtAreaMessage);
+
+        txtSendMessage.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
 
         btnSend.setFont(new java.awt.Font("WinCC_flexible_smart", 1, 14)); // NOI18N
         btnSend.setText("SEND");
         btnSend.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnSend.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSendActionPerformed(evt);
+            }
+        });
 
         checkbxPosition.setFont(new java.awt.Font("WinCC_flexible_smart", 1, 14)); // NOI18N
         checkbxPosition.setText("POSITION");
@@ -106,7 +122,7 @@ public class Helicopter extends javax.swing.JFrame implements SuperDefence {
                                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                             .addComponent(spnnerAmmoAmount, javax.swing.GroupLayout.PREFERRED_SIZE, 77, javax.swing.GroupLayout.PREFERRED_SIZE)
                                             .addComponent(spnnerSoldierCount, javax.swing.GroupLayout.PREFERRED_SIZE, 77, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                                    .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 132, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                    .addComponent(lblHeader, javax.swing.GroupLayout.PREFERRED_SIZE, 132, javax.swing.GroupLayout.PREFERRED_SIZE)))
                             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addComponent(checkbxPosition, javax.swing.GroupLayout.PREFERRED_SIZE, 136, javax.swing.GroupLayout.PREFERRED_SIZE))))
@@ -135,7 +151,7 @@ public class Helicopter extends javax.swing.JFrame implements SuperDefence {
                         .addComponent(btnMissile, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createSequentialGroup()
                         .addGap(16, 16, 16)
-                        .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(lblHeader, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(31, 31, 31)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -171,6 +187,11 @@ public class Helicopter extends javax.swing.JFrame implements SuperDefence {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btnSendActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSendActionPerformed
+        communication.sendMessage(lblHeader.getText(), txtSendMessage.getText());
+        txtAreaMessage.append(lblHeader.getText() + " : " + txtSendMessage.getText());
+    }//GEN-LAST:event_btnSendActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnLaser;
@@ -181,9 +202,9 @@ public class Helicopter extends javax.swing.JFrame implements SuperDefence {
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblAreaCleared;
+    private javax.swing.JLabel lblHeader;
     private javax.swing.JSlider slderFuelAmount;
     private javax.swing.JSpinner spnnerAmmoAmount;
     private javax.swing.JSpinner spnnerSoldierCount;
@@ -200,9 +221,13 @@ public class Helicopter extends javax.swing.JFrame implements SuperDefence {
     public void updateArea(boolean areaClear) {
         if (areaClear) {
             lblAreaCleared.setText("Area Clear");
-        }
-        else {
+        } else {
             lblAreaCleared.setText("Area Not Cleared");
         }
+    }
+
+    @Override
+    public void recieveMessage(String header, String message) {
+        txtAreaMessage.append(header + " : " + message + "\n");
     }
 }

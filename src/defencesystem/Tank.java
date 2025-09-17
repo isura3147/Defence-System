@@ -2,8 +2,13 @@ package defencesystem;
 
 public class Tank extends javax.swing.JFrame implements SuperDefence {
 
-    public Tank() {
+    MainController mainController;
+    Communications communication;
+    
+    public Tank(MainController mainController) {
         initComponents();
+        this.mainController = mainController;
+        this.communication = new Communications(mainController);
         setVisible(true);
     }
 
@@ -19,7 +24,7 @@ public class Tank extends javax.swing.JFrame implements SuperDefence {
         btnRotate = new javax.swing.JButton();
         btnMachineGun = new javax.swing.JButton();
         btnMissile = new javax.swing.JButton();
-        jLabel5 = new javax.swing.JLabel();
+        lblHeader = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         txtAreaMessage = new javax.swing.JTextArea();
         lblAreaCleared = new javax.swing.JLabel();
@@ -63,10 +68,12 @@ public class Tank extends javax.swing.JFrame implements SuperDefence {
         btnMissile.setText("MISSLE");
         btnMissile.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
 
-        jLabel5.setFont(new java.awt.Font("WinCC_flexible_smart", 1, 18)); // NOI18N
-        jLabel5.setText("TANK");
+        lblHeader.setFont(new java.awt.Font("WinCC_flexible_smart", 1, 18)); // NOI18N
+        lblHeader.setText("TANK");
 
+        txtAreaMessage.setEditable(false);
         txtAreaMessage.setColumns(20);
+        txtAreaMessage.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
         txtAreaMessage.setRows(5);
         jScrollPane1.setViewportView(txtAreaMessage);
 
@@ -76,12 +83,19 @@ public class Tank extends javax.swing.JFrame implements SuperDefence {
         jLabel2.setFont(new java.awt.Font("WinCC_flexible_smart", 1, 14)); // NOI18N
         jLabel2.setText("Ammo Amount");
 
+        txtSendMessage.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
+
         jLabel3.setFont(new java.awt.Font("WinCC_flexible_smart", 1, 14)); // NOI18N
         jLabel3.setText("Fuel Amount");
 
         btnSend.setFont(new java.awt.Font("WinCC_flexible_smart", 1, 14)); // NOI18N
         btnSend.setText("SEND");
         btnSend.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnSend.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSendActionPerformed(evt);
+            }
+        });
 
         btnRadar.setFont(new java.awt.Font("WinCC_flexible_smart", 1, 14)); // NOI18N
         btnRadar.setText("RADAR");
@@ -108,7 +122,7 @@ public class Tank extends javax.swing.JFrame implements SuperDefence {
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addGroup(layout.createSequentialGroup()
                                         .addGap(129, 129, 129)
-                                        .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 132, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                        .addComponent(lblHeader, javax.swing.GroupLayout.PREFERRED_SIZE, 132, javax.swing.GroupLayout.PREFERRED_SIZE))
                                     .addGroup(layout.createSequentialGroup()
                                         .addGap(110, 110, 110)
                                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -150,7 +164,7 @@ public class Tank extends javax.swing.JFrame implements SuperDefence {
                         .addGap(18, 18, 18)
                         .addComponent(btnMissile, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(lblHeader, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(31, 31, 31)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addGroup(layout.createSequentialGroup()
@@ -188,6 +202,11 @@ public class Tank extends javax.swing.JFrame implements SuperDefence {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btnSendActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSendActionPerformed
+       communication.sendMessage(lblHeader.getText(), txtSendMessage.getText());
+       txtAreaMessage.append(lblHeader.getText() + " : " + txtSendMessage.getText());
+    }//GEN-LAST:event_btnSendActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnMachineGun;
@@ -199,9 +218,9 @@ public class Tank extends javax.swing.JFrame implements SuperDefence {
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblAreaCleared;
+    private javax.swing.JLabel lblHeader;
     private javax.swing.JSlider slderFuelAmount;
     private javax.swing.JSpinner spnnerAmmoAmount;
     private javax.swing.JSpinner spnnerSoldierCount;
@@ -222,5 +241,10 @@ public class Tank extends javax.swing.JFrame implements SuperDefence {
         else {
             lblAreaCleared.setText("Area Not Cleared");
         }
+    }
+
+    @Override
+    public void recieveMessage(String header, String message) {
+        txtAreaMessage.append(header + " : " + message + "\n");
     }
 }
