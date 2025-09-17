@@ -1,6 +1,10 @@
 package defencesystem;
 
 import defencesystem.SuperDefence;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import javax.swing.Timer;
+
 
 public class Helicopter extends javax.swing.JFrame implements SuperDefence {
 
@@ -15,6 +19,7 @@ public class Helicopter extends javax.swing.JFrame implements SuperDefence {
         this.mainController = mainController;
         this.communication = new Communications(mainController);
         setVisible(true);
+        timer.start();
     }
 
     @SuppressWarnings("unchecked")
@@ -245,6 +250,16 @@ public class Helicopter extends javax.swing.JFrame implements SuperDefence {
     private javax.swing.JTextField txtSendMessage;
     // End of variables declaration//GEN-END:variables
 
+    
+    Timer timer = new Timer(10000, new ActionListener() {
+        int i = 1;
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            slderFuelAmount.setValue(slderFuelAmount.getValue() - i);
+            i++;
+        }
+    });
+   
     @Override
     public void updateArea(boolean areaClear) {
         if (areaClear) {
