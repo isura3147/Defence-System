@@ -1,0 +1,23 @@
+
+package defencesystem;
+
+import java.util.ArrayList;
+
+public class MainControllerObservable {
+    
+    private ArrayList<SuperDefence> superDefences = new ArrayList<>();
+
+    public void addDefence(SuperDefence superDefence) {
+        superDefences.add(superDefence);
+    }
+
+    public void removeDefence(SuperDefence superDefence) {
+        superDefences.remove(superDefence);
+    }
+
+    public void updateArea(boolean areaClear) {
+        for (SuperDefence superDefence : superDefences) {
+            superDefence.updateArea(areaClear);
+        }
+    }
+}
