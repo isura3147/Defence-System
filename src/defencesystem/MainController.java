@@ -1,10 +1,11 @@
 package defencesystem;
 
 import java.util.ArrayList;
+import javax.swing.JOptionPane;
 
 public class MainController extends javax.swing.JFrame {
 
-    MainControllerObservable mainControllerObservable;
+    private MainControllerObservable mainControllerObservable;
 
     public MainController(MainControllerObservable mainControllerObservable) {
         initComponents();
@@ -47,11 +48,6 @@ public class MainController extends javax.swing.JFrame {
         cmbbxSelectDefence.setFont(new java.awt.Font("WinCC_flexible_smart", 1, 14)); // NOI18N
         cmbbxSelectDefence.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Select Defence", "Helicopter", "Tank", "Submarine", " " }));
         cmbbxSelectDefence.setBorder(javax.swing.BorderFactory.createEtchedBorder());
-        cmbbxSelectDefence.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                cmbbxSelectDefenceActionPerformed(evt);
-            }
-        });
 
         btnCollectInformation.setFont(new java.awt.Font("WinCC_flexible_smart", 1, 14)); // NOI18N
         btnCollectInformation.setText("Collect Information");
@@ -81,10 +77,13 @@ public class MainController extends javax.swing.JFrame {
         jLabel3.setText("Fuel Amount");
 
         txtSoldierCount.setEditable(false);
+        txtSoldierCount.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
 
         txtFuelAmount.setEditable(false);
+        txtFuelAmount.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
 
         txtAmmoAmount.setEditable(false);
+        txtAmmoAmount.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
 
         slderPosition.setMajorTickSpacing(20);
         slderPosition.setMinorTickSpacing(10);
@@ -238,7 +237,7 @@ public class MainController extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(jLabel8))
                     .addGroup(layout.createSequentialGroup()
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 43, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 37, Short.MAX_VALUE)
                         .addComponent(jLabel4)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(slderPosition, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -258,12 +257,17 @@ public class MainController extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void cmbbxSelectDefenceActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbbxSelectDefenceActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_cmbbxSelectDefenceActionPerformed
-
     private void btnCollectInformationActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCollectInformationActionPerformed
-
+        String selection = cmbbxSelectDefence.getSelectedItem().toString();
+        if (selection.equals("Select Defence")) {
+            JOptionPane.showMessageDialog(this, "Please Select Defence");
+        }
+        else {
+            int[] defenceInfoArray = mainControllerObservable.getDefenceInfo(selection);
+            txtAmmoAmount.setText(String.valueOf(defenceInfoArray[0]));
+            txtFuelAmount.setText(String.valueOf(defenceInfoArray[1]));
+            txtSoldierCount.setText(String.valueOf(defenceInfoArray[2]));
+        }
     }//GEN-LAST:event_btnCollectInformationActionPerformed
 
     private void chckbxAreaClearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chckbxAreaClearActionPerformed

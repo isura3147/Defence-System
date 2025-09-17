@@ -161,6 +161,9 @@
           <SpinnerModel initial="0" minimum="0" numberType="java.lang.Integer" stepSize="1" type="number"/>
         </Property>
       </Properties>
+      <Events>
+        <EventHandler event="stateChanged" listener="javax.swing.event.ChangeListener" parameters="javax.swing.event.ChangeEvent" handler="spnnerSoldierCountStateChanged"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JCheckBox" name="checkbxPosition">
       <Properties>
@@ -182,6 +185,9 @@
           <Dimension value="[61, 23]"/>
         </Property>
       </Properties>
+      <Events>
+        <EventHandler event="stateChanged" listener="javax.swing.event.ChangeListener" parameters="javax.swing.event.ChangeEvent" handler="spnnerAmmoAmountStateChanged"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JSlider" name="slderFuelAmount">
       <Properties>
@@ -192,6 +198,9 @@
         <Property name="paintTicks" type="boolean" value="true"/>
         <Property name="value" type="int" value="100"/>
       </Properties>
+      <Events>
+        <EventHandler event="stateChanged" listener="javax.swing.event.ChangeListener" parameters="javax.swing.event.ChangeEvent" handler="slderFuelAmountStateChanged"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JLabel" name="jLabel4">
       <Properties>

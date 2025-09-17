@@ -73,7 +73,7 @@
                   </Group>
                   <Group type="102" alignment="1" attributes="0">
                       <EmptySpace max="32767" attributes="0"/>
-                      <Component id="slderFuelAmount1" min="-2" pref="74" max="-2" attributes="0"/>
+                      <Component id="slderFuelAmount" min="-2" pref="74" max="-2" attributes="0"/>
                       <EmptySpace min="-2" pref="76" max="-2" attributes="0"/>
                       <Component id="slderOxygenAmount" min="-2" pref="74" max="-2" attributes="0"/>
                       <EmptySpace min="-2" pref="54" max="-2" attributes="0"/>
@@ -112,7 +112,7 @@
                               <EmptySpace type="separate" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="0" attributes="0">
                                   <Component id="slderOxygenAmount" min="-2" pref="530" max="-2" attributes="0"/>
-                                  <Component id="slderFuelAmount1" alignment="0" max="32767" attributes="0"/>
+                                  <Component id="slderFuelAmount" alignment="0" max="32767" attributes="0"/>
                               </Group>
                           </Group>
                           <Group type="102" alignment="0" attributes="0">
@@ -278,6 +278,9 @@
           <SpinnerModel initial="0" minimum="0" numberType="java.lang.Integer" stepSize="1" type="number"/>
         </Property>
       </Properties>
+      <Events>
+        <EventHandler event="stateChanged" listener="javax.swing.event.ChangeListener" parameters="javax.swing.event.ChangeEvent" handler="spnnerSoldierCountStateChanged"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JLabel" name="lblAreaCleared">
       <Properties>
@@ -315,6 +318,9 @@
           <Dimension value="[61, 23]"/>
         </Property>
       </Properties>
+      <Events>
+        <EventHandler event="stateChanged" listener="javax.swing.event.ChangeListener" parameters="javax.swing.event.ChangeEvent" handler="spnnerAmmoAmountStateChanged"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JTextField" name="txtSendMessage">
       <Properties>
@@ -332,6 +338,9 @@
         <Property name="paintTicks" type="boolean" value="true"/>
         <Property name="value" type="int" value="100"/>
       </Properties>
+      <Events>
+        <EventHandler event="stateChanged" listener="javax.swing.event.ChangeListener" parameters="javax.swing.event.ChangeEvent" handler="slderOxygenAmountStateChanged"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JLabel" name="jLabel6">
       <Properties>
@@ -341,7 +350,7 @@
         <Property name="text" type="java.lang.String" value="Oxygen Amount"/>
       </Properties>
     </Component>
-    <Component class="javax.swing.JSlider" name="slderFuelAmount1">
+    <Component class="javax.swing.JSlider" name="slderFuelAmount">
       <Properties>
         <Property name="majorTickSpacing" type="int" value="20"/>
         <Property name="minorTickSpacing" type="int" value="10"/>
@@ -350,6 +359,9 @@
         <Property name="paintTicks" type="boolean" value="true"/>
         <Property name="value" type="int" value="100"/>
       </Properties>
+      <Events>
+        <EventHandler event="stateChanged" listener="javax.swing.event.ChangeListener" parameters="javax.swing.event.ChangeEvent" handler="slderFuelAmountStateChanged"/>
+      </Events>
     </Component>
   </SubComponents>
 </Form>

@@ -2,8 +2,11 @@ package defencesystem;
 
 public class Tank extends javax.swing.JFrame implements SuperDefence {
 
-    MainController mainController;
-    Communications communication;
+    private MainController mainController;
+    private Communications communication;
+    private int soldierCount;
+    private int ammoCount;
+    private int fuelAmount = 100;
 
     public Tank(MainController mainController) {
         initComponents();
@@ -38,6 +41,11 @@ public class Tank extends javax.swing.JFrame implements SuperDefence {
 
         spnnerSoldierCount.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
         spnnerSoldierCount.setModel(new javax.swing.SpinnerNumberModel(0, 0, null, 1));
+        spnnerSoldierCount.addChangeListener(new javax.swing.event.ChangeListener() {
+            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+                spnnerSoldierCountStateChanged(evt);
+            }
+        });
 
         checkbxPosition.setFont(new java.awt.Font("WinCC_flexible_smart", 1, 14)); // NOI18N
         checkbxPosition.setText("POSITION");
@@ -45,6 +53,11 @@ public class Tank extends javax.swing.JFrame implements SuperDefence {
         spnnerAmmoAmount.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
         spnnerAmmoAmount.setModel(new javax.swing.SpinnerNumberModel(0, 0, null, 1));
         spnnerAmmoAmount.setMinimumSize(new java.awt.Dimension(61, 23));
+        spnnerAmmoAmount.addChangeListener(new javax.swing.event.ChangeListener() {
+            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+                spnnerAmmoAmountStateChanged(evt);
+            }
+        });
 
         slderFuelAmount.setMajorTickSpacing(20);
         slderFuelAmount.setMinorTickSpacing(10);
@@ -52,6 +65,11 @@ public class Tank extends javax.swing.JFrame implements SuperDefence {
         slderFuelAmount.setPaintLabels(true);
         slderFuelAmount.setPaintTicks(true);
         slderFuelAmount.setValue(100);
+        slderFuelAmount.addChangeListener(new javax.swing.event.ChangeListener() {
+            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+                slderFuelAmountStateChanged(evt);
+            }
+        });
 
         jLabel4.setFont(new java.awt.Font("WinCC_flexible_smart", 1, 14)); // NOI18N
         jLabel4.setText("Soldier Count");
@@ -207,6 +225,18 @@ public class Tank extends javax.swing.JFrame implements SuperDefence {
         txtAreaMessage.append(lblHeader.getText() + " : " + txtSendMessage.getText());
     }//GEN-LAST:event_btnSendActionPerformed
 
+    private void spnnerSoldierCountStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_spnnerSoldierCountStateChanged
+        this.soldierCount = (Integer) spnnerSoldierCount.getValue();
+    }//GEN-LAST:event_spnnerSoldierCountStateChanged
+
+    private void spnnerAmmoAmountStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_spnnerAmmoAmountStateChanged
+        this.ammoCount = (Integer) spnnerAmmoAmount.getValue();
+    }//GEN-LAST:event_spnnerAmmoAmountStateChanged
+
+    private void slderFuelAmountStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_slderFuelAmountStateChanged
+        this.fuelAmount = (Integer) slderFuelAmount.getValue();
+    }//GEN-LAST:event_slderFuelAmountStateChanged
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnMachineGun;
@@ -245,5 +275,20 @@ public class Tank extends javax.swing.JFrame implements SuperDefence {
     @Override
     public String getHeader() {
         return lblHeader.getText();
+    }
+
+    @Override
+    public int getAmmoCount() {
+        return ammoCount;
+    }
+
+    @Override
+    public int getFuelAmount() {
+        return fuelAmount;
+    }
+
+    @Override
+    public int getSoldierCount() {
+        return soldierCount;
     }
 }

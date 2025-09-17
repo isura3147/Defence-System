@@ -34,4 +34,16 @@ public class MainControllerObservable {
             }
         }
     }
+
+    public int[] getDefenceInfo(String header) {
+        int[] defenceInfo = new int[3];
+        for (SuperDefence superDefence : superDefences) {
+            if (superDefence.getHeader().equalsIgnoreCase(header)) {
+                defenceInfo[0] = superDefence.getAmmoCount();
+                defenceInfo[1] = superDefence.getFuelAmount();
+                defenceInfo[2] = superDefence.getSoldierCount();
+            }
+        }
+        return defenceInfo;
+    }
 }

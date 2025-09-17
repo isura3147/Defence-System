@@ -2,7 +2,7 @@ package defencesystem;
 
 public class Communications {
 
-    MainController mainController;
+    private MainController mainController;
     
     public Communications(MainController mainController) {
         this.mainController = mainController;

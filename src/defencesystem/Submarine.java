@@ -2,8 +2,12 @@ package defencesystem;
 
 public class Submarine extends javax.swing.JFrame implements SuperDefence {
 
-    MainController mainController;
-    Communications communication;
+    private MainController mainController;
+    private Communications communication;
+    private int soldierCount;
+    private int ammoCount;
+    private int fuelAmount = 100;
+    private int oxygenAmount = 100;
 
     public Submarine(MainController mainController) {
         initComponents();
@@ -34,7 +38,7 @@ public class Submarine extends javax.swing.JFrame implements SuperDefence {
         txtSendMessage = new javax.swing.JTextField();
         slderOxygenAmount = new javax.swing.JSlider();
         jLabel6 = new javax.swing.JLabel();
-        slderFuelAmount1 = new javax.swing.JSlider();
+        slderFuelAmount = new javax.swing.JSlider();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -80,6 +84,11 @@ public class Submarine extends javax.swing.JFrame implements SuperDefence {
 
         spnnerSoldierCount.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
         spnnerSoldierCount.setModel(new javax.swing.SpinnerNumberModel(0, 0, null, 1));
+        spnnerSoldierCount.addChangeListener(new javax.swing.event.ChangeListener() {
+            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+                spnnerSoldierCountStateChanged(evt);
+            }
+        });
 
         lblAreaCleared.setFont(new java.awt.Font("WinCC_flexible_smart", 1, 14)); // NOI18N
         lblAreaCleared.setText("Area Not Cleared");
@@ -93,6 +102,11 @@ public class Submarine extends javax.swing.JFrame implements SuperDefence {
         spnnerAmmoAmount.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
         spnnerAmmoAmount.setModel(new javax.swing.SpinnerNumberModel(0, 0, null, 1));
         spnnerAmmoAmount.setMinimumSize(new java.awt.Dimension(61, 23));
+        spnnerAmmoAmount.addChangeListener(new javax.swing.event.ChangeListener() {
+            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+                spnnerAmmoAmountStateChanged(evt);
+            }
+        });
 
         txtSendMessage.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
 
@@ -102,16 +116,26 @@ public class Submarine extends javax.swing.JFrame implements SuperDefence {
         slderOxygenAmount.setPaintLabels(true);
         slderOxygenAmount.setPaintTicks(true);
         slderOxygenAmount.setValue(100);
+        slderOxygenAmount.addChangeListener(new javax.swing.event.ChangeListener() {
+            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+                slderOxygenAmountStateChanged(evt);
+            }
+        });
 
         jLabel6.setFont(new java.awt.Font("WinCC_flexible_smart", 1, 14)); // NOI18N
         jLabel6.setText("Oxygen Amount");
 
-        slderFuelAmount1.setMajorTickSpacing(20);
-        slderFuelAmount1.setMinorTickSpacing(10);
-        slderFuelAmount1.setOrientation(javax.swing.JSlider.VERTICAL);
-        slderFuelAmount1.setPaintLabels(true);
-        slderFuelAmount1.setPaintTicks(true);
-        slderFuelAmount1.setValue(100);
+        slderFuelAmount.setMajorTickSpacing(20);
+        slderFuelAmount.setMinorTickSpacing(10);
+        slderFuelAmount.setOrientation(javax.swing.JSlider.VERTICAL);
+        slderFuelAmount.setPaintLabels(true);
+        slderFuelAmount.setPaintTicks(true);
+        slderFuelAmount.setValue(100);
+        slderFuelAmount.addChangeListener(new javax.swing.event.ChangeListener() {
+            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+                slderFuelAmountStateChanged(evt);
+            }
+        });
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -156,7 +180,7 @@ public class Submarine extends javax.swing.JFrame implements SuperDefence {
                         .addContainerGap(26, Short.MAX_VALUE))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(slderFuelAmount1, javax.swing.GroupLayout.PREFERRED_SIZE, 74, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(slderFuelAmount, javax.swing.GroupLayout.PREFERRED_SIZE, 74, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(76, 76, 76)
                         .addComponent(slderOxygenAmount, javax.swing.GroupLayout.PREFERRED_SIZE, 74, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(54, 54, 54))))
@@ -188,7 +212,7 @@ public class Submarine extends javax.swing.JFrame implements SuperDefence {
                                 .addGap(18, 18, 18)
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(slderOxygenAmount, javax.swing.GroupLayout.PREFERRED_SIZE, 530, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(slderFuelAmount1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                                    .addComponent(slderFuelAmount, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                             .addGroup(layout.createSequentialGroup()
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addGroup(layout.createSequentialGroup()
@@ -225,6 +249,22 @@ public class Submarine extends javax.swing.JFrame implements SuperDefence {
         txtAreaMessage.append(lblHeader.getText() + " : " + txtSendMessage.getText());
     }//GEN-LAST:event_btnSendActionPerformed
 
+    private void spnnerSoldierCountStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_spnnerSoldierCountStateChanged
+        this.soldierCount = (Integer) spnnerSoldierCount.getValue();
+    }//GEN-LAST:event_spnnerSoldierCountStateChanged
+
+    private void spnnerAmmoAmountStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_spnnerAmmoAmountStateChanged
+        this.ammoCount = (Integer) spnnerAmmoAmount.getValue();
+    }//GEN-LAST:event_spnnerAmmoAmountStateChanged
+
+    private void slderFuelAmountStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_slderFuelAmountStateChanged
+        this.fuelAmount = (Integer) slderFuelAmount.getValue();
+    }//GEN-LAST:event_slderFuelAmountStateChanged
+
+    private void slderOxygenAmountStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_slderOxygenAmountStateChanged
+        this.oxygenAmount = (Integer) slderOxygenAmount.getValue();
+    }//GEN-LAST:event_slderOxygenAmountStateChanged
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnMachineGun;
@@ -240,7 +280,7 @@ public class Submarine extends javax.swing.JFrame implements SuperDefence {
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblAreaCleared;
     private javax.swing.JLabel lblHeader;
-    private javax.swing.JSlider slderFuelAmount1;
+    private javax.swing.JSlider slderFuelAmount;
     private javax.swing.JSlider slderOxygenAmount;
     private javax.swing.JSpinner spnnerAmmoAmount;
     private javax.swing.JSpinner spnnerSoldierCount;
@@ -265,5 +305,20 @@ public class Submarine extends javax.swing.JFrame implements SuperDefence {
     @Override
     public String getHeader() {
         return lblHeader.getText();
+    }
+
+    @Override
+    public int getAmmoCount() {
+        return ammoCount;
+    }
+
+    @Override
+    public int getFuelAmount() {
+        return fuelAmount;
+    }
+
+    @Override
+    public int getSoldierCount() {
+        return soldierCount;
     }
 }
