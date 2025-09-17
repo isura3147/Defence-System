@@ -26,4 +26,12 @@ public class MainControllerObservable {
             superDefence.recieveMessage(header, message);
         }
     }
+    
+    public void sendMessagePrivate(String header, String message) {
+        for (SuperDefence superDefence : superDefences) {
+            if (superDefence.getHeader().equalsIgnoreCase(header)) {
+                superDefence.recieveMessage("Main Controller", message);
+            }
+        }
+    }
 }

@@ -271,10 +271,27 @@ public class MainController extends javax.swing.JFrame {
     }//GEN-LAST:event_chckbxAreaClearActionPerformed
 
     private void btnSendMessageActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSendMessageActionPerformed
-        mainControllerObservable.sendMessage(lblHeader.getText(), txtAreaSendMessage.getText());
-        txtAreaHelicopter.append(lblHeader.getText() + " : " + txtAreaSendMessage.getText() + "\n");
-        txtAreaSubmarine.append(lblHeader.getText() + " : " + txtAreaSendMessage.getText() + "\n");
-        txtAreaTank.append(lblHeader.getText() + " : " + txtAreaSendMessage.getText() + "\n");
+        if (chckbxSendPrivate.isSelected()) {
+            String selection = cmbbxSelectDefence.getSelectedItem().toString();
+            if (selection.equals("Select Defence")) {
+                mainControllerObservable.sendMessage(lblHeader.getText(), txtAreaSendMessage.getText());
+                txtAreaHelicopter.append(lblHeader.getText() + " : " + txtAreaSendMessage.getText() + "\n");
+                txtAreaSubmarine.append(lblHeader.getText() + " : " + txtAreaSendMessage.getText() + "\n");
+                txtAreaTank.append(lblHeader.getText() + " : " + txtAreaSendMessage.getText() + "\n");
+            }
+            else {
+                mainControllerObservable.sendMessagePrivate(selection, txtAreaSendMessage.getText());
+                if (selection.equals("Helicopter")) {
+                    txtAreaHelicopter.append(lblHeader.getText() + " : " + txtAreaSendMessage.getText() + "\n");
+                }
+                else if (selection.equals("Tank")) { 
+                    txtAreaTank.append(lblHeader.getText() + " : " + txtAreaSendMessage.getText() + "\n");
+                }
+                else {
+                    txtAreaSubmarine.append(lblHeader.getText() + " : " + txtAreaSendMessage.getText() + "\n");
+                }
+            }
+        }
     }//GEN-LAST:event_btnSendMessageActionPerformed
 
     public void recieveMessage(String header, String message) {

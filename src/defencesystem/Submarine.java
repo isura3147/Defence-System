@@ -4,7 +4,7 @@ public class Submarine extends javax.swing.JFrame implements SuperDefence {
 
     MainController mainController;
     Communications communication;
-    
+
     public Submarine(MainController mainController) {
         initComponents();
         this.mainController = mainController;
@@ -249,16 +249,10 @@ public class Submarine extends javax.swing.JFrame implements SuperDefence {
     // End of variables declaration//GEN-END:variables
 
     @Override
-    public void update() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
-
-    @Override
     public void updateArea(boolean areaClear) {
         if (areaClear) {
             lblAreaCleared.setText("Area Clear");
-        }
-        else {
+        } else {
             lblAreaCleared.setText("Area Not Cleared");
         }
     }
@@ -266,5 +260,10 @@ public class Submarine extends javax.swing.JFrame implements SuperDefence {
     @Override
     public void recieveMessage(String header, String message) {
         txtAreaMessage.append(header + " : " + message + "\n");
+    }
+
+    @Override
+    public String getHeader() {
+        return lblHeader.getText();
     }
 }

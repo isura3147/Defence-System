@@ -4,7 +4,7 @@ public class Tank extends javax.swing.JFrame implements SuperDefence {
 
     MainController mainController;
     Communications communication;
-    
+
     public Tank(MainController mainController) {
         initComponents();
         this.mainController = mainController;
@@ -203,8 +203,8 @@ public class Tank extends javax.swing.JFrame implements SuperDefence {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnSendActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSendActionPerformed
-       communication.sendMessage(lblHeader.getText(), txtSendMessage.getText());
-       txtAreaMessage.append(lblHeader.getText() + " : " + txtSendMessage.getText());
+        communication.sendMessage(lblHeader.getText(), txtSendMessage.getText());
+        txtAreaMessage.append(lblHeader.getText() + " : " + txtSendMessage.getText());
     }//GEN-LAST:event_btnSendActionPerformed
 
 
@@ -229,16 +229,10 @@ public class Tank extends javax.swing.JFrame implements SuperDefence {
     // End of variables declaration//GEN-END:variables
 
     @Override
-    public void update() {
-
-    }
-
-    @Override
     public void updateArea(boolean areaClear) {
         if (areaClear) {
             lblAreaCleared.setText("Area Clear");
-        }
-        else {
+        } else {
             lblAreaCleared.setText("Area Not Cleared");
         }
     }
@@ -246,5 +240,10 @@ public class Tank extends javax.swing.JFrame implements SuperDefence {
     @Override
     public void recieveMessage(String header, String message) {
         txtAreaMessage.append(header + " : " + message + "\n");
+    }
+
+    @Override
+    public String getHeader() {
+        return lblHeader.getText();
     }
 }

@@ -213,11 +213,6 @@ public class Helicopter extends javax.swing.JFrame implements SuperDefence {
     // End of variables declaration//GEN-END:variables
 
     @Override
-    public void update() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
-
-    @Override
     public void updateArea(boolean areaClear) {
         if (areaClear) {
             lblAreaCleared.setText("Area Clear");
@@ -229,5 +224,10 @@ public class Helicopter extends javax.swing.JFrame implements SuperDefence {
     @Override
     public void recieveMessage(String header, String message) {
         txtAreaMessage.append(header + " : " + message + "\n");
+    }
+
+    @Override
+    public String getHeader() {
+        return lblHeader.getText();
     }
 }

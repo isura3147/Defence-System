@@ -1,7 +1,8 @@
 package defencesystem;
 
 public interface SuperDefence {
-    void update();
+    
+    String getHeader();
 
     void recieveMessage(String header, String message);
     
