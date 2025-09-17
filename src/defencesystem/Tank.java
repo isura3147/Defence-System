@@ -77,14 +77,17 @@ public class Tank extends javax.swing.JFrame implements SuperDefence {
         btnRotate.setFont(new java.awt.Font("WinCC_flexible_smart", 1, 14)); // NOI18N
         btnRotate.setText("ROTATE");
         btnRotate.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnRotate.setEnabled(false);
 
         btnMachineGun.setFont(new java.awt.Font("WinCC_flexible_smart", 1, 14)); // NOI18N
         btnMachineGun.setText("MACHINE GUN");
         btnMachineGun.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnMachineGun.setEnabled(false);
 
         btnMissile.setFont(new java.awt.Font("WinCC_flexible_smart", 1, 14)); // NOI18N
         btnMissile.setText("MISSLE");
         btnMissile.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnMissile.setEnabled(false);
 
         lblHeader.setFont(new java.awt.Font("WinCC_flexible_smart", 1, 18)); // NOI18N
         lblHeader.setText("TANK");
@@ -118,6 +121,7 @@ public class Tank extends javax.swing.JFrame implements SuperDefence {
         btnRadar.setFont(new java.awt.Font("WinCC_flexible_smart", 1, 14)); // NOI18N
         btnRadar.setText("RADAR");
         btnRadar.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnRadar.setEnabled(false);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -290,5 +294,13 @@ public class Tank extends javax.swing.JFrame implements SuperDefence {
     @Override
     public int getSoldierCount() {
         return soldierCount;
+    }
+
+    @Override
+    public void enableArtillery(int position) {
+        btnMachineGun.setEnabled(position > 0);
+        btnMissile.setEnabled(position >= 20);
+        btnRadar.setEnabled(position >= 40);
+        btnRotate.setEnabled(position > 80);
     }
 }

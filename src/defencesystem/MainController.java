@@ -91,6 +91,11 @@ public class MainController extends javax.swing.JFrame {
         slderPosition.setPaintTicks(true);
         slderPosition.setSnapToTicks(true);
         slderPosition.setValue(0);
+        slderPosition.addChangeListener(new javax.swing.event.ChangeListener() {
+            public void stateChanged(javax.swing.event.ChangeEvent evt) {
+                slderPositionStateChanged(evt);
+            }
+        });
 
         jLabel4.setFont(new java.awt.Font("WinCC_flexible_smart", 1, 14)); // NOI18N
         jLabel4.setText("Position");
@@ -261,8 +266,7 @@ public class MainController extends javax.swing.JFrame {
         String selection = cmbbxSelectDefence.getSelectedItem().toString();
         if (selection.equals("Select Defence")) {
             JOptionPane.showMessageDialog(this, "Please Select Defence");
-        }
-        else {
+        } else {
             int[] defenceInfoArray = mainControllerObservable.getDefenceInfo(selection);
             txtAmmoAmount.setText(String.valueOf(defenceInfoArray[0]));
             txtFuelAmount.setText(String.valueOf(defenceInfoArray[1]));
@@ -272,6 +276,12 @@ public class MainController extends javax.swing.JFrame {
 
     private void chckbxAreaClearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chckbxAreaClearActionPerformed
         mainControllerObservable.updateArea(chckbxAreaClear.isSelected());
+        if (chckbxAreaClear.isSelected()) {
+            mainControllerObservable.enableArtillery(slderPosition.getValue());
+        }
+        else {
+            mainControllerObservable.enableArtillery(0);
+        }
     }//GEN-LAST:event_chckbxAreaClearActionPerformed
 
     private void btnSendMessageActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSendMessageActionPerformed
@@ -282,21 +292,24 @@ public class MainController extends javax.swing.JFrame {
                 txtAreaHelicopter.append(lblHeader.getText() + " : " + txtAreaSendMessage.getText() + "\n");
                 txtAreaSubmarine.append(lblHeader.getText() + " : " + txtAreaSendMessage.getText() + "\n");
                 txtAreaTank.append(lblHeader.getText() + " : " + txtAreaSendMessage.getText() + "\n");
-            }
-            else {
+            } else {
                 mainControllerObservable.sendMessagePrivate(selection, txtAreaSendMessage.getText());
                 if (selection.equals("Helicopter")) {
                     txtAreaHelicopter.append(lblHeader.getText() + " : " + txtAreaSendMessage.getText() + "\n");
-                }
-                else if (selection.equals("Tank")) { 
+                } else if (selection.equals("Tank")) {
                     txtAreaTank.append(lblHeader.getText() + " : " + txtAreaSendMessage.getText() + "\n");
-                }
-                else {
+                } else {
                     txtAreaSubmarine.append(lblHeader.getText() + " : " + txtAreaSendMessage.getText() + "\n");
                 }
             }
         }
     }//GEN-LAST:event_btnSendMessageActionPerformed
+
+    private void slderPositionStateChanged(javax.swing.event.ChangeEvent evt) {//GEN-FIRST:event_slderPositionStateChanged
+        if (chckbxAreaClear.isSelected()) {
+            mainControllerObservable.enableArtillery(slderPosition.getValue());
+        }
+    }//GEN-LAST:event_slderPositionStateChanged
 
     public void recieveMessage(String header, String message) {
         if (header.equals("HELICOPTER")) {

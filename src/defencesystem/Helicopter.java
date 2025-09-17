@@ -84,14 +84,17 @@ public class Helicopter extends javax.swing.JFrame implements SuperDefence {
         btnLaser.setFont(new java.awt.Font("WinCC_flexible_smart", 1, 14)); // NOI18N
         btnLaser.setText("LASER");
         btnLaser.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnLaser.setEnabled(false);
 
         btnMachineGun.setFont(new java.awt.Font("WinCC_flexible_smart", 1, 14)); // NOI18N
         btnMachineGun.setText("MACHINE GUN");
         btnMachineGun.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnMachineGun.setEnabled(false);
 
         btnMissile.setFont(new java.awt.Font("WinCC_flexible_smart", 1, 14)); // NOI18N
         btnMissile.setText("MISSLE");
         btnMissile.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnMissile.setEnabled(false);
 
         txtAreaMessage.setEditable(false);
         txtAreaMessage.setColumns(20);
@@ -274,5 +277,12 @@ public class Helicopter extends javax.swing.JFrame implements SuperDefence {
     @Override
     public int getSoldierCount() {
         return soldierCount;
+    }
+
+    @Override
+    public void enableArtillery(int position) {
+        btnMachineGun.setEnabled(position > 0);
+        btnMissile.setEnabled(position >= 20);
+        btnLaser.setEnabled(position >= 40);
     }
 }

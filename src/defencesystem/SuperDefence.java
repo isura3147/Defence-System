@@ -13,5 +13,6 @@ public interface SuperDefence {
     int getFuelAmount();
 
     int getSoldierCount();
-
+    
+    void enableArtillery(int position);
 }

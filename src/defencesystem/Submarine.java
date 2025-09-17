@@ -60,18 +60,22 @@ public class Submarine extends javax.swing.JFrame implements SuperDefence {
         btnTrident2.setFont(new java.awt.Font("WinCC_flexible_smart", 1, 14)); // NOI18N
         btnTrident2.setText("TRIDENT-2");
         btnTrident2.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnTrident2.setEnabled(false);
 
         btnTomahawk.setFont(new java.awt.Font("WinCC_flexible_smart", 1, 14)); // NOI18N
         btnTomahawk.setText("TOMAHAWK");
         btnTomahawk.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnTomahawk.setEnabled(false);
 
         btnMachineGun.setFont(new java.awt.Font("WinCC_flexible_smart", 1, 14)); // NOI18N
         btnMachineGun.setText("MACHINE GUN");
         btnMachineGun.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnMachineGun.setEnabled(false);
 
         btnSonar.setFont(new java.awt.Font("WinCC_flexible_smart", 1, 14)); // NOI18N
         btnSonar.setText("SONAR");
         btnSonar.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnSonar.setEnabled(false);
 
         lblHeader.setFont(new java.awt.Font("WinCC_flexible_smart", 1, 18)); // NOI18N
         lblHeader.setText("SUBMARINE");
@@ -320,5 +324,13 @@ public class Submarine extends javax.swing.JFrame implements SuperDefence {
     @Override
     public int getSoldierCount() {
         return soldierCount;
+    }
+
+    @Override
+    public void enableArtillery(int position) {
+        btnMachineGun.setEnabled(position > 0);
+        btnSonar.setEnabled(position >= 20);
+        btnTomahawk.setEnabled(position >= 40);
+        btnTrident2.setEnabled(position > 80);
     }
 }

@@ -46,4 +46,10 @@ public class MainControllerObservable {
         }
         return defenceInfo;
     }
+
+    public void enableArtillery(int position) {
+        for (SuperDefence superDefence : superDefences) {
+            superDefence.enableArtillery(position);
+        }
+    }
 }
