@@ -38,7 +38,7 @@ public class Helicopter extends javax.swing.JFrame implements SuperDefence {
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         lblHeader.setFont(new java.awt.Font("WinCC_flexible_smart", 1, 18)); // NOI18N
-        lblHeader.setText("Helicopter");
+        lblHeader.setText("HELICOPTER");
 
         lblAreaCleared.setFont(new java.awt.Font("WinCC_flexible_smart", 1, 14)); // NOI18N
         lblAreaCleared.setText("Area Not Cleared");
